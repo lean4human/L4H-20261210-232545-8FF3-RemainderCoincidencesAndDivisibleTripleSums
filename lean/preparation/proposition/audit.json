@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source includes index three and excludes indices one and two. The initial terms are six and nine for A387319, and six and ten for A343311.",
+      "clause": "termwise-agreement",
+      "conclusion": "The same natural number must belong to both sets and have the stated rank in both, which expresses existence and equality of the two indexed terms.",
+      "definitions": "The two sequence terms are represented by an element of each defining set whose count of members through that element is the specified index.",
+      "dependencies": "The indexed equality uses the two local membership predicates and the finite count of each predicate through the candidate value.",
+      "hypotheses": "The lower bound on the index is inclusive. Lean adds no primality, nonzero remainder, or upper bound assumption to the index statement.",
+      "nonvacuity": "Index three is an admissible instance. The two definitions give twelve as the third member of each set and provide a common witness there.",
+      "quantifiers": "The source quantifies over every integer index at least three. Each such index is a natural number and Lean requires a witness separately for each index.",
+      "scope_and_credit": "The third comment on A387319, signed by R. J. Mathar on November 10, 2025, asks for this agreement as a separate conjecture. The first comment addresses membership classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero does not contribute to either count. The first qualifying value has rank one, and the upper endpoint is included in each rank.",
+      "clause": "one-based-ranking",
+      "conclusion": "For any included candidate, the count of included values through it is its index in increasing order. The membership tests ensure the candidate is an actual term.",
+      "definitions": "The finite range up to one more than the candidate contains the natural values from zero through the candidate. Filtering retains each qualifying value once.",
+      "dependencies": "The rank uses the Mathlib finite range, filter and cardinality. It counts values independently of how many moduli or triples witness membership.",
+      "hypotheses": "The README fixes strictly increasing order on distinct values and a first index of one. The target also requires the candidate to satisfy each relevant membership predicate.",
+      "nonvacuity": "As a finite check, the qualifying values through twelve are six, nine and twelve on the remainder side and six, ten and twelve on the triple side.",
+      "quantifiers": "For each membership predicate and each candidate, the rank counts every qualifying natural value through the candidate. Both counts are evaluated at the shared candidate.",
+      "scope_and_credit": "A387319 explicitly reports its offset as one. The alignment of A343311 follows from Mathar’s reported comparison and the first three values obtained from the linked definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper modulus bound includes equality with the candidate. At candidate six the modulus six is allowed and both fractions are zero.",
+      "clause": "remainder-coincidence",
+      "conclusion": "Cross multiplication expresses precisely equality of the two rational fractions as a natural number equality. It retains the cases with zero remainders.",
+      "definitions": "The compared rational fractions use the remainder of twice the candidate, divided respectively by the second modulus and by three. Both denominators are positive.",
+      "dependencies": "The definition uses natural remainder and multiplication. Positivity of the two denominators justifies expressing the rational condition by multiplication.",
+      "hypotheses": "The second modulus must be a multiple of three, at least six and at most the candidate. These conditions select exactly the other eligible multiples in the source.",
+      "nonvacuity": "Candidate six with modulus six and candidate fourteen with modulus twelve witness respectively a zero and a nonzero shared fraction.",
+      "quantifiers": "For a candidate natural value, there must exist a single natural modulus meeting both bounds, the divisibility condition and the remainder equality.",
+      "scope_and_credit": "The predicate comes from the title and the explicit programs in OEIS A387319, an entry contributed by Kenneth J Scheller. It supplies the first sequence for Mathar’s comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated entries and zero entries are excluded. The smallest possible sum is six, and the triple consisting of one, two and three witnesses membership there.",
+      "clause": "distinct-triple-sum",
+      "conclusion": "The candidate is the sum of the same three entries and divides their product, as required by the description linked in Mathar’s comment.",
+      "definitions": "Three pairwise distinct positive integers can be ordered increasingly. Ordering preserves their sum and product, and the least being positive implies positivity of all three.",
+      "dependencies": "The predicate uses natural order, addition, multiplication and divisibility. Permuting entries to increasing order preserves the two arithmetic relations.",
+      "hypotheses": "The triple entries are positive and distinct. An integer represented as their sum is automatically positive, so the use of natural numbers keeps the stated domain.",
+      "nonvacuity": "The triples consisting of one, four and five and of one, three and eight witness the values ten and twelve, with their sums dividing their respective products.",
+      "quantifiers": "For each candidate in this predicate there must exist one choice of three natural numbers witnessing positivity, strict order, the sum and divisibility.",
+      "scope_and_credit": "The link description for OEIS A343311 in the signed third comment supplies this definition. Mathar’s conjecture compares its ranked values with the remainder sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd05ff68c3275ef89ce072e33cf7aa456fa2a204f7997116231278135305ff63",
+  "repository": "lean4human/L4H-20261210-232545-8FF3-RemainderCoincidencesAndDivisibleTripleSums",
+  "reviewer_operation": "site-review-NJGasXi-THkObh0Fvhdl-zKqVStiSTF-M98K8N0-m24",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The signed third comment, the A387319 definition and offset, and the linked A343311 definition account for the whole target. The four clauses cover the lower index bound and equal term, distinct increasing enumeration, the rational remainder test, and the positive distinct triple test. Counting each predicate through a shared member preserves both existence and one-based indexing. Mathar’s comparison and the first three computed values fix the linked sequence’s initial alignment.",
+  "source_digest": "ff1602900027298a97955d2cdbe716c4ffbd5820cc87dd6babe1c4e49c5dcdea",
+  "target_id": "proposition"
+}
