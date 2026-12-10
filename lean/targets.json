@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232545-8FF3-RemainderCoincidencesAndDivisibleTripleSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ and $b(n)$ be the terms of OEIS A387319 and A343311, respectively, with the sequence definitions below. Prove R. J. Mathar's conjecture that $a(n)=b(n)$ for every integer $n\\ge 3$.",
+          "title": "Agreement of OEIS A387319 and A343311 from the third term onward",
+          "value": "The conjecture links coincidences of remainder fractions at multiples of three with the representation of an integer as a sum of three distinct positive integers whose product is divisible by their sum."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 和 $b(n)$ 分别为按下文定义的 OEIS 数列 A387319 和 A343311 的第 $n$ 项。证明 R. J. Mathar 的猜想，即对每个整数 $n\\ge 3$，都有 $a(n)=b(n)$。",
+          "title": "OEIS A387319 与 A343311 从第三项起逐项相等",
+          "value": "这一猜想把模三及其倍数的余数分数重合，与把整数表示成三个两两不同的正整数之和且该和整除三数乘积的性质联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "The third comment in the COMMENTS section of OEIS A387319, signed by R. J. Mathar and dated November 10, 2025.",
+        "path": "README.md",
+        "prior_credit": "R. J. Mathar proposed the termwise agreement after comparing the first ten thousand terms. Kenneth J Scheller contributed the A387319 entry.",
+        "revision": "3d5115af5f455951cdff262e703d7e16db769d55",
+        "sha256": "ff1602900027298a97955d2cdbe716c4ffbd5820cc87dd6babe1c4e49c5dcdea"
+      },
+      "state": "preparing",
+      "target_digest": "dd6b426504fc4db7e337802a2a8bfe09c3652d5d64a924fab4d310e1d6e63f03"
+    }
+  }
 }
