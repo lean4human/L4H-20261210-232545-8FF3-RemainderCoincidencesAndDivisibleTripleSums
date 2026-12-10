@@ -24,6 +24,30 @@
           "value": "这一猜想把模三及其倍数的余数分数重合，与把整数表示成三个两两不同的正整数之和且该和整除三数乘积的性质联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The equality starts at index three. The first terms are both six while the second terms are nine and ten. A zero remainder coincidence is admitted and repeated triple entries are excluded.",
+        "correspondence": {
+          "conclusion": "For every index from three onward, both sequences have a term at that index and the values of those terms coincide.",
+          "correspondence": "Positive denominators justify cross multiplication and ordering the triple preserves its sum and product. Finite counts through a shared qualifying value give both one-based indices.",
+          "definitions": "The first sequence compares rational remainder fractions at modulus three and another multiple of three. The second consists of sums of three distinct positive integers that divide their product.",
+          "hypotheses": "The index is an integer at least three. The second modulus is a multiple of three between six and the candidate, inclusive. The triple entries are positive and pairwise distinct.",
+          "reviewer": "site-review-NJGasXi-THkObh0Fvhdl-zKqVStiSTF-M98K8N0-m24",
+          "scope": "This submission follows Mathar’s third comment. The separately recorded first comment concerns membership in A387319 and its formal classification has a different conclusion.",
+          "source_statement": "The signed third comment on OEIS A387319 conjectures termwise agreement with A343311 beginning at the third term, after a reported comparison of the first ten thousand terms."
+        },
+        "dependencies": "The proposition uses locally defined predicates and the Mathlib count of a filtered finite range. The external supporting materials are the A387319 entry and its description of A343311.",
+        "domains": "Natural numbers suffice for the bounded index and the positive inputs to the two sequence definitions. The remainder fractions in the source are rational.",
+        "evidence": {
+          "audit_sha256": "64a5f6dfa4d6542f0d4a304110318c2f0143c87f73e0ce58e25784e7c309f736",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd05ff68c3275ef89ce072e33cf7aa456fa2a204f7997116231278135305ff63"
+        },
+        "nonvacuity": "Both third terms are twelve. Modulus six witnesses the remainder coincidence and the triple consisting of one, three and eight witnesses the other membership.",
+        "preparer": "site-publication-3d5115af5f455951cdff262e703d7e16db769d55",
+        "reviewer": "site-review-NJGasXi-THkObh0Fvhdl-zKqVStiSTF-M98K8N0-m24",
+        "source_sha256": "ff1602900027298a97955d2cdbe716c4ffbd5820cc87dd6babe1c4e49c5dcdea",
+        "target_digest": "dd6b426504fc4db7e337802a2a8bfe09c3652d5d64a924fab4d310e1d6e63f03"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "3d5115af5f455951cdff262e703d7e16db769d55",
         "sha256": "ff1602900027298a97955d2cdbe716c4ffbd5820cc87dd6babe1c4e49c5dcdea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dd6b426504fc4db7e337802a2a8bfe09c3652d5d64a924fab4d310e1d6e63f03"
     }
   }
