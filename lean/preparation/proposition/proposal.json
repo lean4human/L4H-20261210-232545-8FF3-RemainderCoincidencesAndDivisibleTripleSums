@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ and $b(n)$ be the terms of OEIS A387319 and A343311, respectively, with the sequence definitions below. Prove R. J. Mathar's conjecture that $a(n)=b(n)$ for every integer $n\\ge 3$.",
+      "id": "termwise-agreement",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n    ∃ k : ℕ, coincides k ∧ hasTriple k ∧ rank coincides k = n ∧ rank hasTriple k = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List the distinct values of each sequence in strictly increasing order, starting at index $1$.",
+      "id": "one-based-ranking",
+      "lean_fragment": "let rank : (ℕ → Prop) → ℕ → ℕ := fun p k =>\n    ((Finset.range (k + 1)).filter p).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A387319 lists the positive integers $k$ for which there is an integer $m$ divisible by $3$ with $6\\le m\\le k$ and $\\frac{(2k)\\bmod m}{m}=\\frac{(2k)\\bmod 3}{3}$. The fractions are rational and zero is allowed.",
+      "id": "remainder-coincidence",
+      "lean_fragment": "let coincides : ℕ → Prop := fun k =>\n    ∃ m : ℕ, 6 ≤ m ∧ m ≤ k ∧ 3 ∣ m ∧\n      3 * ((2 * k) % m) = m * ((2 * k) % 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A343311 lists the integers $k$ for which there are pairwise distinct positive integers $x,y,z$ with $k=x+y+z$ and $k\\mid xyz$.",
+      "id": "distinct-triple-sum",
+      "lean_fragment": "let hasTriple : ℕ → Prop := fun k =>\n    ∃ x y z : ℕ, 0 < x ∧ x < y ∧ y < z ∧ x + y + z = k ∧ k ∣ x * y * z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d5115af5f455951cdff262e703d7e16db769d55",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts each sequence’s distinct qualifying values in increasing order, starting from one. It asks for a common value at every index from the third onward.",
+      "credit": "R. J. Mathar proposed the agreement on November 10, 2025, after comparing the first ten thousand terms. Kenneth J Scheller contributed the entry for A387319, and the linked entry A343311 supplies the triple-sum definition.",
+      "motivation": "The conjecture connects a coincidence between two fractions of remainders with a divisibility property of a sum of three distinct positive integers.",
+      "statement": "Let $a(n)$ and $b(n)$ be the terms of OEIS A387319 and A343311, respectively, with the sequence definitions below. Prove R. J. Mathar's conjecture that $a(n)=b(n)$ for every integer $n\\ge 3$.",
+      "title": "Agreement of OEIS A387319 and A343311 from the third term onward"
+    },
+    "zh": {
+      "contribution": "形式化将两个数列的合格值各自去重并升序编号，从第一项开始。它要求两个数列在第三项及以后的每个序位都有相同的数值。",
+      "credit": "R. J. Mathar 比较前一万项后，于二零二五年十一月十日提出逐项相等的猜想。Kenneth J Scheller 提交了 A387319 条目，评论所链接的 A343311 条目给出了三数和的定义。",
+      "motivation": "这一猜想把两个余数分数的重合现象，同三个两两不同的正整数之和整除它们乘积的性质联系起来。",
+      "statement": "设 $a(n)$ 和 $b(n)$ 分别为按下文定义的 OEIS 数列 A387319 和 A343311 的第 $n$ 项。证明 R. J. Mathar 的猜想，即对每个整数 $n\\ge 3$，都有 $a(n)=b(n)$。",
+      "title": "OEIS A387319 与 A343311 从第三项起逐项相等"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232545-8FF3-RemainderCoincidencesAndDivisibleTripleSums",
+  "review_scope": {
+    "boundary_cases": "The equality starts at index three. The first terms are both six while the second terms are nine and ten. A zero remainder coincidence is admitted and repeated triple entries are excluded.",
+    "correspondence": {
+      "conclusion": "For every index from three onward, both sequences have a term at that index and the values of those terms coincide.",
+      "correspondence": "Positive denominators justify cross multiplication and ordering the triple preserves its sum and product. Finite counts through a shared qualifying value give both one-based indices.",
+      "definitions": "The first sequence compares rational remainder fractions at modulus three and another multiple of three. The second consists of sums of three distinct positive integers that divide their product.",
+      "hypotheses": "The index is an integer at least three. The second modulus is a multiple of three between six and the candidate, inclusive. The triple entries are positive and pairwise distinct.",
+      "reviewer": "site-review-NJGasXi-THkObh0Fvhdl-zKqVStiSTF-M98K8N0-m24",
+      "scope": "This submission follows Mathar’s third comment. The separately recorded first comment concerns membership in A387319 and its formal classification has a different conclusion.",
+      "source_statement": "The signed third comment on OEIS A387319 conjectures termwise agreement with A343311 beginning at the third term, after a reported comparison of the first ten thousand terms."
+    },
+    "dependencies": "The proposition uses locally defined predicates and the Mathlib count of a filtered finite range. The external supporting materials are the A387319 entry and its description of A343311.",
+    "domains": "Natural numbers suffice for the bounded index and the positive inputs to the two sequence definitions. The remainder fractions in the source are rational.",
+    "nonvacuity": "Both third terms are twelve. Modulus six witnesses the remainder coincidence and the triple consisting of one, three and eight witnesses the other membership.",
+    "preparer": "site-publication-3d5115af5f455951cdff262e703d7e16db769d55",
+    "reviewer": "site-review-NJGasXi-THkObh0Fvhdl-zKqVStiSTF-M98K8N0-m24",
+    "source_sha256": "ff1602900027298a97955d2cdbe716c4ffbd5820cc87dd6babe1c4e49c5dcdea",
+    "target_digest": "dd6b426504fc4db7e337802a2a8bfe09c3652d5d64a924fab4d310e1d6e63f03"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "The third comment in the COMMENTS section of OEIS A387319, signed by R. J. Mathar and dated November 10, 2025.",
+    "path": "README.md",
+    "prior_credit": "R. J. Mathar proposed the termwise agreement after comparing the first ten thousand terms. Kenneth J Scheller contributed the A387319 entry.",
+    "revision": "3d5115af5f455951cdff262e703d7e16db769d55",
+    "sha256": "ff1602900027298a97955d2cdbe716c4ffbd5820cc87dd6babe1c4e49c5dcdea"
+  },
+  "source_digest": "ff1602900027298a97955d2cdbe716c4ffbd5820cc87dd6babe1c4e49c5dcdea",
+  "sources": {
+    "README.md": {
+      "sha256": "ff1602900027298a97955d2cdbe716c4ffbd5820cc87dd6babe1c4e49c5dcdea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let coincides : ℕ → Prop := fun k =>\n    ∃ m : ℕ, 6 ≤ m ∧ m ≤ k ∧ 3 ∣ m ∧\n      3 * ((2 * k) % m) = m * ((2 * k) % 3)\n  let hasTriple : ℕ → Prop := fun k =>\n    ∃ x y z : ℕ, 0 < x ∧ x < y ∧ y < z ∧ x + y + z = k ∧ k ∣ x * y * z\n  let rank : (ℕ → Prop) → ℕ → ℕ := fun p k =>\n    ((Finset.range (k + 1)).filter p).card\n  exact ∀ n : ℕ, 3 ≤ n →\n    ∃ k : ℕ, coincides k ∧ hasTriple k ∧ rank coincides k = n ∧ rank hasTriple k = n\n",
+    "state": "preparing",
+    "target_digest": "dd6b426504fc4db7e337802a2a8bfe09c3652d5d64a924fab4d310e1d6e63f03"
+  },
+  "target_id": "proposition"
+}
